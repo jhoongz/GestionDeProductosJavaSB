@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Productos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id="messageContainer"></div>
+
+<div class="container py-4">
+
+    <h1 class="text-center mb-4">Sistema de Gestión</h1>
+
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#">Panel Admin</a>
+
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <button class="nav-link active" id="btnProducts"
+                            onclick="showSection('productsSection', this)">
+                        Productos
+                    </button>
+                </li>
+
+                <li class="nav-item">
+                    <button class="nav-link" id="btnCustomers"
+                            onclick="showSection('customersSection', this)">
+                        Clientes
+                    </button>
+                </li>
+
+                <li class="nav-item">
+                    <button class="nav-link" id="btnOrders"
+                            onclick="showSection('ordersSection', this)">
+                        Órdenes
+                    </button>
+                </li>
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+    <!-- PRODUCTS -->
+    <section id="productsSection">
+
+        <h2 class="mb-3">Productos</h2>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100" onclick="getAllProducts()">
+                    Mostrar Lista Completa
+                </button>
+            </div>
+
+            <div class="col-md-4">
+                <input type="number" id="productIdSearch" class="form-control" placeholder="ID Producto">
+            </div>
+
+            <div class="col-md-4">
+                <button class="btn btn-success w-100" onclick="getProductById()">
+                    Buscar por ID
+                </button>
+            </div>
+
+        </div>
+
+        <!-- FORM PRODUCT -->
+        <div class="card mb-4">
+            <div class="card-header">
+                Agregar Producto
+            </div>
+
+            <div class="card-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <input type="text" id="productName" class="form-control" placeholder="Nombre">
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="text" id="productCategory" class="form-control" placeholder="Categoria">
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="number" id="productStock" class="form-control" placeholder="Stock">
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="number" id="productPrice" class="form-control" placeholder="Precio">
+                    </div>
+
+                    <div class="col-md-12">
+                        <button class="btn btn-dark w-100" onclick="addProduct()">
+                            Agregar Producto
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- DELETE -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+                <button class="btn btn-danger w-100" onclick="deleteAllProducts()">
+                    Eliminar Lista Completa
+                </button>
+            </div>
+
+            <div class="col-md-3">
+                <input type="number" id="deleteProductId" class="form-control" placeholder="ID Producto">
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-outline-danger w-100" onclick="deleteProductById()">
+                    Eliminar por ID
+                </button>
+            </div>
+
+        </div>
+
+        <div id="productsResult"></div>
+
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section id="customersSection" style="display:none;">
+
+        <h2 class="mb-3">Clientes</h2>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100" onclick="getAllCustomers()">
+                    Mostrar Lista Completa
+                </button>
+            </div>
+
+            <div class="col-md-4">
+                <input type="number" id="customerIdSearch" class="form-control" placeholder="ID Cliente">
+            </div>
+
+            <div class="col-md-4">
+                <button class="btn btn-success w-100" onclick="getCustomerById()">
+                    Buscar por ID
+                </button>
+            </div>
+
+        </div>
+
+        <!-- FORM CUSTOMER -->
+        <div class="card mb-4">
+
+            <div class="card-header">
+                Agregar Cliente
+            </div>
+
+            <div class="card-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <input type="text" id="customerFirstName" class="form-control" placeholder="Nombre">
+                    </div>
+
+                    <div class="col-md-4">
+                        <input type="text" id="customerLastName" class="form-control" placeholder="Apellido">
+                    </div>
+
+                    <div class="col-md-4">
+                        <input type="email" id="customerEmail" class="form-control" placeholder="Email">
+                    </div>
+
+                    <div class="col-md-6">
+                        <input type="text" id="customerAddress" class="form-control" placeholder="Direccion">
+                    </div>
+
+                    <div class="col-md-6">
+                        <input type="text" id="customerPhone" class="form-control" placeholder="Telefono">
+                    </div>
+
+                    <div class="col-md-12">
+                        <button class="btn btn-dark w-100" onclick="addCustomer()">
+                            Agregar Cliente
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- DELETE -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+                <button class="btn btn-danger w-100" onclick="deleteAllCustomers()">
+                    Eliminar Lista Completa
+                </button>
+            </div>
+
+            <div class="col-md-3">
+                <input type="number" id="deleteCustomerId" class="form-control" placeholder="ID Cliente">
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-outline-danger w-100" onclick="deleteCustomerById()">
+                    Eliminar por ID
+                </button>
+            </div>
+
+        </div>
+
+        <div id="customersResult"></div>
+
+    </section>
+
+    <!-- ORDERS -->
+    <section id="ordersSection" style="display:none;">
+
+    <h2 class="mb-3">Órdenes</h2>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <button class="btn btn-primary w-100" onclick="getAllOrders()">
+                Mostrar Órdenes
+            </button>
+        </div>
+
+        <div class="col-md-4">
+            <input type="number" id="orderIdSearch" class="form-control" placeholder="ID Orden">
+        </div>
+
+        <div class="col-md-4">
+            <button class="btn btn-success w-100" onclick="getOrderById()">
+                Buscar por ID
+            </button>
+        </div>
+
+    </div>
+
+    <div id="ordersResult"></div>
+
+</section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
